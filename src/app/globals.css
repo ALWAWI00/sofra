@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Design tokens.
+ *
+ * Colours are stored as space-separated RGB channels so Tailwind can apply
+ * its `<alpha-value>` placeholder. The `--restaurant-*` trio is overridden
+ * per branch at runtime by the theme provider; the values here are the
+ * neutral fallback used before a restaurant is known, and whenever a
+ * configured colour fails its contrast check.
+ */
+:root {
+  --surface: 255 255 255;
+  --surface-muted: 248 250 252;
+  --surface-sunken: 241 245 249;
+
+  --ink: 15 23 42;
+  --ink-muted: 71 85 105;
+  --ink-subtle: 148 163 184;
+
+  --line: 226 232 240;
+
+  --restaurant-primary: 17 24 39;
+  --restaurant-primary-foreground: 255 255 255;
+  --restaurant-primary-soft: 243 244 246;
+
+  --positive: 22 163 74;
+  --critical: 220 38 38;
+  --caution: 217 119 6;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+}
+
+@layer base {
+  html {
+    /* Prevent iOS Safari from inflating text in landscape. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface-muted text-ink antialiased;
+    font-family: var(--font-sans);
+    /* The bill and menu scroll vertically; horizontal scroll is always a bug. */
+    overflow-x: hidden;
+  }
+
+  /* A visible focus ring is required for keyboard and switch-control users. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-surface;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /**
+   * The mobile canvas. Every page sits inside this column so the layout holds
+   * from a 320px phone up to a desktop browser without a separate breakpoint.
+   */
+  .app-shell {
+    @apply mx-auto flex min-h-[100dvh] w-full max-w-app flex-col bg-surface;
+  }
+}
