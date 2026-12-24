@@ -30,14 +30,36 @@ const tokenScopedHeaders = [
   { key: "Referrer-Policy", value: "no-referrer" },
 ];
 
+/**
+ * Static-export mode, used only for the GitHub Pages preview.
+ *
+ * A static export has no Node runtime, so it silently drops the middleware
+ * (and with it the CSP nonce) and every API route — including the payment and
+ * POS endpoints. It can therefore only ever serve the landing page, and must
+ * not be used for a real deployment. `basePath` is required because project
+ * pages are served from a subdirectory, e.g. /sofra.
+ */
+const isStaticExport = process.env.STATIC_EXPORT === "true";
+const staticBasePath = process.env.STATIC_BASE_PATH ?? "";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  ...(isStaticExport
+    ? {
+        output: "export" as const,
+        basePath: staticBasePath,
+        assetPrefix: staticBasePath,
+        trailingSlash: true,
+      }
+    : {}),
   images: {
     // Demo imagery is served from `public/`. No remote patterns are allowed by
     // default so that menu data cannot point the optimizer at arbitrary hosts.
     remotePatterns: [],
     formats: ["image/webp"],
+    // The optimizer needs a server; a static export must ship the originals.
+    unoptimized: isStaticExport,
   },
   async headers() {
     return [

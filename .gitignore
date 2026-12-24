@@ -55,3 +55,6 @@ Thumbs.db
 
 # qlub UX reference — kept locally, never published (see CLAUDE.md)
 docs/references/
+
+# static export output (GitHub Pages preview)
+out/

@@ -1,0 +1,67 @@
+name: Deploy preview to GitHub Pages
+
+# Publishes a STATIC PREVIEW of the landing page only.
+#
+# GitHub Pages has no Node runtime, so this build drops the middleware and
+# every API route. The bill, split, payment and POS endpoints cannot work
+# here. Treat it as a shop window, not a deployment.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish rather than leaving Pages half-updated.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build static export
+        env:
+          STATIC_EXPORT: "true"
+          # Project pages are served from /<repo>.
+          STATIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_BASE_URL: ${{ format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          DATABASE_DRIVER: memory
+          PAYMENT_PROVIDER: mock
+          # Throwaway values that only satisfy environment validation at build
+          # time. Nothing secret belongs here: a static export has no server,
+          # so there is nothing for a secret to protect.
+          MOCK_POS_SHARED_SECRET: static-preview-no-server-side-secret
+          TOKEN_HASH_PEPPER: static-preview-no-server-side-secret
+          RATE_LIMIT_HASH_SECRET: static-preview-no-server-side-secret
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
