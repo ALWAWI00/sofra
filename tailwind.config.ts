@@ -12,6 +12,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        brand: {
+          forest: "rgb(var(--brand-forest) / <alpha-value>)",
+          olive: "rgb(var(--brand-olive) / <alpha-value>)",
+          ivory: "rgb(var(--brand-ivory) / <alpha-value>)",
+          limestone: "rgb(var(--brand-limestone) / <alpha-value>)",
+          sand: "rgb(var(--brand-sand) / <alpha-value>)",
+          charcoal: "rgb(var(--brand-charcoal) / <alpha-value>)",
+          sage: "rgb(var(--brand-sage) / <alpha-value>)",
+          saffron: "rgb(var(--brand-saffron) / <alpha-value>)",
+        },
         surface: {
           DEFAULT: "rgb(var(--surface) / <alpha-value>)",
           muted: "rgb(var(--surface-muted) / <alpha-value>)",
@@ -46,14 +56,17 @@ const config: Config = {
         tap: "44px",
         action: "54px",
       },
-      maxWidth: {
-        app: "600px",
-      },
       transitionDuration: {
         DEFAULT: "180ms",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+      },
+      maxWidth: {
+        app: "600px",
+        content: "1180px",
+        prose: "68ch",
       },
       boxShadow: {
         card: "0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -16px rgb(15 23 42 / 0.18)",

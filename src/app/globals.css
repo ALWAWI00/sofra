@@ -12,26 +12,44 @@
  * configured colour fails its contrast check.
  */
 :root {
-  --surface: 255 255 255;
-  --surface-muted: 248 250 252;
-  --surface-sunken: 241 245 249;
+  /* Brand palette. These are Sofra's own colours and are fixed. */
+  --brand-forest: 23 61 50; /* #173D32 */
+  --brand-olive: 49 85 72; /* #315548 */
+  --brand-ivory: 250 248 242; /* #FAF8F2 */
+  --brand-limestone: 238 233 222; /* #EEE9DE */
+  --brand-sand: 216 203 181; /* #D8CBB5 */
+  --brand-charcoal: 32 36 31; /* #20241F */
+  --brand-sage: 167 180 166; /* #A7B4A6 */
+  --brand-saffron: 217 154 66; /* #D99A42 */
 
-  --ink: 15 23 42;
-  --ink-muted: 71 85 105;
-  --ink-subtle: 148 163 184;
+  --surface: var(--brand-ivory);
+  --surface-muted: var(--brand-limestone);
+  --surface-sunken: var(--brand-sand);
 
-  --line: 226 232 240;
+  --ink: var(--brand-charcoal);
+  --ink-muted: var(--brand-olive);
+  --ink-subtle: 138 146 134;
 
-  --restaurant-primary: 17 24 39;
-  --restaurant-primary-foreground: 255 255 255;
-  --restaurant-primary-soft: 243 244 246;
+  --line: 225 217 203;
+
+  /*
+   * The restaurant accent. On the marketing site this is Sofra's own forest
+   * green; inside the guest app each branch overrides it at runtime, which is
+   * why it is a separate token from the brand palette above.
+   */
+  --restaurant-primary: var(--brand-forest);
+  --restaurant-primary-foreground: var(--brand-ivory);
+  --restaurant-primary-soft: var(--brand-limestone);
 
   --positive: 22 163 74;
-  --critical: 220 38 38;
-  --caution: 217 119 6;
+  --critical: 190 48 44;
+  --caution: var(--brand-saffron);
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic",
+    sans-serif;
+  --font-display: var(--font-dm-serif), ui-serif, Georgia, "Times New Roman",
+    serif;
 }
 
 @layer base {
@@ -41,7 +59,7 @@
   }
 
   body {
-    @apply bg-surface-muted text-ink antialiased;
+    @apply bg-surface text-ink antialiased;
     font-family: var(--font-sans);
     /* The bill and menu scroll vertically; horizontal scroll is always a bug. */
     overflow-x: hidden;
@@ -71,5 +89,52 @@
    */
   .app-shell {
     @apply mx-auto flex min-h-[100dvh] w-full max-w-app flex-col bg-surface;
+  }
+
+  /**
+   * Scroll reveal.
+   *
+   * Elements start displaced and fade in when they enter the viewport. The
+   * hidden state is applied only once JS has marked the document ready, so a
+   * browser without JS — and any crawler that does not execute it — sees the
+   * content immediately rather than a blank page.
+   */
+  [data-reveal] {
+    opacity: 1;
+  }
+
+  [data-js-ready] [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  [data-js-ready] [data-reveal="left"] {
+    transform: translateX(-28px);
+  }
+
+  [data-js-ready] [data-reveal="right"] {
+    transform: translateX(28px);
+  }
+
+  [data-js-ready] [data-reveal="scale"] {
+    transform: scale(0.96);
+  }
+
+  [data-js-ready] [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-js-ready] [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 }

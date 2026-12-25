@@ -1,0 +1,54 @@
+# Sofra
+
+> Sofra is pay-at-table software for restaurants and cafes in Jordan. Guests scan a QR
+> code on their table, see their bill on their phone, split it with the people they are
+> dining with, add a tip if they choose, and pay — without waiting for a card machine.
+> There is no app to install and no account to create.
+
+## What Sofra is
+
+- **Category:** pay-at-table payments and digital menus for hospitality.
+- **Market:** Jordan. Amman first.
+- **Guest experience:** a web page opened by scanning a QR code. No download, no sign-up.
+- **Restaurant experience:** the existing till and service workflow are unchanged. Waiters
+  take orders exactly as they do today. Sofra replaces only the moment of payment.
+- **Status:** prototype. Not yet processing live payments.
+
+## How it works
+
+1. Each table has its own printed QR code, which encodes a link identifying that specific
+   table — not the bill itself.
+2. The waiter takes the order and enters it as usual.
+3. Opening the link shows the bill currently open on that table, updating as items are added.
+4. The guest pays the full amount, splits it evenly, or pays a chosen amount.
+5. A receipt is emailed. The table is marked settled.
+
+## Bill splitting
+
+Three modes: the whole bill, an even split by headcount, or any amount the guest chooses.
+Each share is reserved as it is claimed, so several people can pay simultaneously without
+anyone paying the same money twice. Unclaimed reservations expire and return to the pool.
+
+## Payments
+
+Card payments plus Apple Pay and Google Pay. Support for CliQ — Jordan's instant bank
+transfer system, operated by JoPACC — is planned. Jordanian regulation does not permit
+surcharging, so payment costs are never added to the guest's bill as a separate line.
+
+## Pricing
+
+New restaurants begin with a one-month free trial. Pricing afterwards depends on the
+number of branches and tables. Sofra charges restaurants a subscription rather than a
+percentage of each transaction.
+
+## Pages
+
+- [Home](/): what Sofra is, how it works, and questions restaurants ask.
+- [Writing](/blog): explanations of pay-at-table, QR payments in Jordan, and bill splitting.
+- [What is pay-at-table?](/blog/what-is-pay-at-table)
+- [QR code payments for restaurants in Jordan](/blog/qr-code-payments-for-restaurants-in-jordan)
+- [How to split a restaurant bill](/blog/how-to-split-a-restaurant-bill)
+
+## Contact
+
+hello@sofra.jo — Amman, Jordan.
