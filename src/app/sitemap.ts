@@ -40,6 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...entry("/", "monthly", 1, now),
+    ...entry("/how-it-works", "monthly", 0.9, now),
+    ...entry("/solutions", "monthly", 0.9, now),
     ...entry("/success-stories", "monthly", 0.8, now),
     ...entry("/contact", "yearly", 0.8, now),
     ...entry("/careers", "weekly", 0.7, now),

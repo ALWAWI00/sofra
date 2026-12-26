@@ -47,6 +47,12 @@ percentage of each transaction.
 ## Pages (English)
 
 - [Home](/): what Sofra is, how it works, and questions restaurants ask.
+- [How it works](/how-it-works): the full explanation — what the table's QR token is,
+  the three ways a bill reaches the phone, how shares are reserved to prevent double
+  payment, what setup day involves, and what Sofra will not do with guest data.
+- [Solutions](/solutions): what the product covers — pay at table, splitting and tips,
+  the digital menu, the floor screen, the owner dashboard, receipts and reporting — plus
+  what Sofra deliberately is not.
 - [Success stories](/success-stories): what we measure with every restaurant, and the
   pilot offer. No customer stories are published yet, because there are none yet.
 - [Careers](/careers): how the team works and how hiring runs. No vacancies at present.
@@ -59,6 +65,8 @@ percentage of each transaction.
 ## Pages (Arabic / العربية)
 
 - [الرئيسية](/ar)
+- [كيف تعمل](/ar/how-it-works)
+- [الحلول](/ar/solutions)
 - [قصص نجاح](/ar/success-stories)
 - [الوظائف](/ar/careers)
 - [تواصلوا معنا](/ar/contact)

@@ -25,7 +25,8 @@ function navItems(locale: Locale) {
   const t = getDictionary(locale);
 
   return [
-    { label: t.nav.howItWorks, href: `${localePath(locale)}#how-it-works` },
+    { label: t.nav.howItWorks, href: localePath(locale, "/how-it-works") },
+    { label: t.nav.solutions, href: localePath(locale, "/solutions") },
     { label: t.nav.successStories, href: localePath(locale, "/success-stories") },
     { label: t.nav.writing, href: localePath(locale, "/blog") },
     { label: t.nav.careers, href: localePath(locale, "/careers") },
@@ -52,7 +53,7 @@ export function SiteHeader({ locale, path }: ChromeProps) {
           </span>
         </Link>
 
-        <nav aria-label={t.nav.menu} className="hidden items-center gap-7 lg:flex">
+        <nav aria-label={t.nav.menu} className="hidden items-center gap-6 lg:flex">
           {items.map((item) => (
             <Link
               key={item.href}
@@ -117,7 +118,8 @@ export function SiteFooter({ locale }: { locale: Locale }) {
     {
       title: t.footer.product,
       links: [
-        { label: t.nav.howItWorks, href: `${localePath(locale)}#how-it-works` },
+        { label: t.nav.howItWorks, href: localePath(locale, "/how-it-works") },
+        { label: t.nav.solutions, href: localePath(locale, "/solutions") },
         { label: t.nav.forRestaurants, href: `${localePath(locale)}#for-restaurants` },
         { label: t.nav.writing, href: localePath(locale, "/blog") },
       ],

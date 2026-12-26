@@ -79,12 +79,12 @@ export function HomePage({ locale }: { locale: Locale }) {
               >
                 {t.hero.primaryCta}
               </Link>
-              <a
-                href="#how-it-works"
+              <Link
+                href={localePath(locale, "/how-it-works")}
                 className="inline-flex min-h-action items-center rounded-button border border-line px-8 py-4 text-base font-medium text-brand-forest transition-colors hover:bg-brand-limestone"
               >
                 {t.hero.secondaryCta}
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -149,6 +149,15 @@ export function HomePage({ locale }: { locale: Locale }) {
           <p data-reveal className="mt-5 max-w-prose text-lg text-ink-muted">
             {t.howItWorks.body}
           </p>
+
+          <Link
+            data-reveal
+            href={localePath(locale, "/how-it-works")}
+            className="mt-6 inline-flex items-center gap-2 text-base font-medium text-brand-forest underline underline-offset-4 hover:text-brand-olive"
+          >
+            {t.howItWorks.readMore}
+            <span aria-hidden>{locale === "ar" ? "←" : "→"}</span>
+          </Link>
 
           <ol className="mt-16 grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-5">
             {t.howItWorks.steps.map((step, index) => (
