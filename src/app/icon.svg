@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Favicon. The mark on a forest tile, so it holds its shape against a
+       light or a dark browser tab. -->
+  <rect width="48" height="48" rx="11" fill="#173D32"/>
+  <g transform="translate(24 24) scale(0.78) translate(-24 -24)">
+    <g stroke="#FAF8F2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M3 15V8a5 5 0 0 1 5-5h7"/>
+      <path d="M33 3h7a5 5 0 0 1 5 5v7"/>
+      <path d="M45 33v7a5 5 0 0 1-5 5h-7"/>
+      <path d="M15 45H8a5 5 0 0 1-5-5v-7"/>
+    </g>
+    <g fill="#FAF8F2">
+      <rect x="12.5" y="12.5" width="7" height="7" rx="2"/>
+      <rect x="28.5" y="12.5" width="7" height="7" rx="2"/>
+      <rect x="12.5" y="28.5" width="7" height="7" rx="2"/>
+    </g>
+    <circle cx="32" cy="32" r="4.2" fill="#D99A42"/>
+  </g>
+</svg>

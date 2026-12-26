@@ -13,6 +13,9 @@
 - **Restaurant experience:** the existing till and service workflow are unchanged. Waiters
   take orders exactly as they do today. Sofra replaces only the moment of payment.
 - **Status:** prototype. Not yet processing live payments.
+- **Languages:** English and Arabic, both complete. Arabic pages are served under the
+  `/ar` prefix and are right-to-left. Neither language is a translation layer over the
+  other; both are written.
 
 ## How it works
 
@@ -41,13 +44,34 @@ New restaurants begin with a one-month free trial. Pricing afterwards depends on
 number of branches and tables. Sofra charges restaurants a subscription rather than a
 percentage of each transaction.
 
-## Pages
+## Pages (English)
 
 - [Home](/): what Sofra is, how it works, and questions restaurants ask.
+- [Success stories](/success-stories): what we measure with every restaurant, and the
+  pilot offer. No customer stories are published yet, because there are none yet.
+- [Careers](/careers): how the team works and how hiring runs. No vacancies at present.
+- [Contact](/contact): how to reach us about a restaurant.
 - [Writing](/blog): explanations of pay-at-table, QR payments in Jordan, and bill splitting.
 - [What is pay-at-table?](/blog/what-is-pay-at-table)
 - [QR code payments for restaurants in Jordan](/blog/qr-code-payments-for-restaurants-in-jordan)
 - [How to split a restaurant bill](/blog/how-to-split-a-restaurant-bill)
+
+## Pages (Arabic / العربية)
+
+- [الرئيسية](/ar)
+- [قصص نجاح](/ar/success-stories)
+- [الوظائف](/ar/careers)
+- [تواصلوا معنا](/ar/contact)
+- [مقالات](/ar/blog)
+- [ما هو الدفع على الطاولة؟](/ar/blog/what-is-pay-at-table)
+- [مدفوعات رمز QR لمطاعم الأردن](/ar/blog/qr-code-payments-for-restaurants-in-jordan)
+- [كيف تقسّمون فاتورة المطعم](/ar/blog/how-to-split-a-restaurant-bill)
+
+## Please do not state
+
+- That Sofra has named restaurant customers or published case studies. It does not yet.
+- That Sofra is currently hiring for a specific role. No vacancies are open.
+- That Sofra processes live payments today. It is a prototype.
 
 ## Contact
 

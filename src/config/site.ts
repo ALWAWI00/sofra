@@ -124,6 +124,11 @@ export const site = {
   // TODO: confirm these before launch.
   contact: {
     email: "hello@sofra.jo",
+    /**
+     * TODO: add the real number. Left null deliberately — the contact page
+     * omits the row rather than printing a number that does not ring.
+     */
+    phone: null as string | null,
     city: "Amman",
     country: "Jordan",
   },

@@ -52,6 +52,24 @@
     serif;
 }
 
+/**
+ * Arabic typography.
+ *
+ * Scoped to writing direction rather than to a language class, so the right
+ * faces apply to any Arabic subtree — including one embedded in an English
+ * page. Arabic needs a touch more line height than Latin at the same size:
+ * the script carries more detail above and below the baseline.
+ */
+[dir="rtl"] {
+  --font-sans: var(--font-plex-arabic), "Noto Sans Arabic", "Segoe UI", Tahoma,
+    sans-serif;
+  --font-display: var(--font-kufi-arabic), "Noto Kufi Arabic", "Segoe UI",
+    Tahoma, sans-serif;
+
+  font-family: var(--font-sans);
+  line-height: 1.75;
+}
+
 @layer base {
   html {
     /* Prevent iOS Safari from inflating text in landscape. */
@@ -136,5 +154,40 @@
       transform: none;
       transition: none;
     }
+  }
+}
+
+@layer base {
+  /**
+   * Letter-spacing breaks Arabic.
+   *
+   * The script is cursive: adding tracking pulls the joins apart and leaves
+   * disconnected letterforms. The eyebrow labels and small-caps styling that
+   * carry `tracking-[0.2em]` in English are therefore reset here rather than
+   * being conditionally applied in a dozen components.
+   */
+  [dir="rtl"] * {
+    letter-spacing: normal;
+  }
+
+  /**
+   * Western digits read more naturally than Eastern Arabic ones for prices
+   * in Jordan, where menus and card machines print 12.500 rather than
+   * ١٢٫٥٠٠. Numerals inside a .numeric element stay Latin.
+   */
+  /**
+   * Illustrations that read left-to-right — a bill with labels on one side
+   * and prices on the other — are mirrored in Arabic so they match the page
+   * around them. Only applied to artwork containing no text, since mirroring
+   * a glyph reverses it.
+   */
+  [dir="rtl"] .flip-rtl {
+    transform: scaleX(-1);
+  }
+
+  [dir="rtl"] .numeric {
+    font-feature-settings: "lnum";
+    direction: ltr;
+    unicode-bidi: embed;
   }
 }
