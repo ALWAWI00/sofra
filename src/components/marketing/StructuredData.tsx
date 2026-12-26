@@ -1,6 +1,6 @@
 import { brand } from "@/config/brand";
 import { site } from "@/config/site";
-import { htmlLang, localePath, type Locale } from "@/i18n/config";
+import { absoluteUrl, htmlLang, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 
 /**
@@ -14,10 +14,6 @@ import { getDictionary } from "@/i18n/dictionary";
  * The FAQ entries are the same text shown on the page. That is a requirement
  * of the FAQPage spec, and it is also simply honest.
  */
-
-function absolute(path: string): string {
-  return new URL(path, brand.baseUrl).toString();
-}
 
 function Graph({ nodes }: { nodes: ReadonlyArray<Record<string, unknown>> }) {
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": nodes });
@@ -78,7 +74,7 @@ export function HomeSchema({ locale }: { locale: Locale }) {
           name: brand.name,
           applicationCategory: "BusinessApplication",
           operatingSystem: "Web browser",
-          url: absolute(localePath(locale)),
+          url: absoluteUrl(brand.baseUrl, locale),
           inLanguage: ["en", "ar"],
           description:
             locale === "ar"
@@ -125,8 +121,8 @@ export function PageSchema({
       nodes={[
         {
           "@type": "WebPage",
-          "@id": `${absolute(localePath(locale, path))}#webpage`,
-          url: absolute(localePath(locale, path)),
+          "@id": `${absoluteUrl(brand.baseUrl, locale, path)}#webpage`,
+          url: absoluteUrl(brand.baseUrl, locale, path),
           name,
           description,
           inLanguage: htmlLang[locale],

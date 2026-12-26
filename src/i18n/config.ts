@@ -37,6 +37,21 @@ export function localePath(locale: Locale, path = "/"): string {
   return `/${locale}${normalised}` as const;
 }
 
+/**
+ * An absolute URL for a page.
+ *
+ * Built by joining rather than with `new URL(path, base)`, because that
+ * treats a leading slash as root-relative and discards any path in the
+ * base — which silently drops the `/sofra` base path the GitHub Pages
+ * build runs under, and puts the wrong URLs in the sitemap.
+ */
+export function absoluteUrl(baseUrl: string, locale: Locale, path = "/"): string {
+  const root = baseUrl.replace(/\/+$/, "");
+  const suffix = localePath(locale, path);
+
+  return suffix === "/" ? `${root}/` : `${root}${suffix}`;
+}
+
 /** BCP 47 tags, for `hreflang` and `Intl`. */
 export const htmlLang: Record<Locale, string> = {
   en: "en-JO",

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { brand } from "@/config/brand";
 import { posts } from "@/content/posts";
-import { locales, localePath } from "@/i18n/config";
+import { absoluteUrl, locales } from "@/i18n/config";
 
 export const dynamic = "force-static";
 
@@ -20,7 +20,7 @@ function entry(
   lastModified: Date,
 ): MetadataRoute.Sitemap {
   return locales.map((locale) => ({
-    url: new URL(localePath(locale, path), brand.baseUrl).toString(),
+    url: absoluteUrl(brand.baseUrl, locale, path),
     lastModified,
     changeFrequency,
     priority,
@@ -28,7 +28,7 @@ function entry(
       languages: Object.fromEntries(
         locales.map((other) => [
           other === "ar" ? "ar-JO" : "en-JO",
-          new URL(localePath(other, path), brand.baseUrl).toString(),
+          absoluteUrl(brand.baseUrl, other, path),
         ]),
       ),
     },

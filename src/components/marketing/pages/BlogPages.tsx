@@ -4,7 +4,7 @@ import { PageShell } from "@/components/marketing/Chrome";
 import { OpenTableLine } from "@/components/marketing/OpenTableLine";
 import { OrganisationSchema } from "@/components/marketing/StructuredData";
 import { brand } from "@/config/brand";
-import { htmlLang, localePath, type Locale } from "@/i18n/config";
+import { absoluteUrl, htmlLang, localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { posts, postContent, type Post } from "@/content/posts";
 
@@ -102,10 +102,7 @@ export function BlogPostPage({ locale, post }: { locale: Locale; post: Post }) {
     dateModified: post.publishedAt,
     author: { "@type": "Organization", name: brand.name },
     publisher: { "@id": `${brand.baseUrl}/#organization` },
-    mainEntityOfPage: new URL(
-      localePath(locale, `/blog/${post.slug}`),
-      brand.baseUrl,
-    ).toString(),
+    mainEntityOfPage: absoluteUrl(brand.baseUrl, locale, `/blog/${post.slug}`),
   };
 
   return (
