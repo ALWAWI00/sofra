@@ -37,13 +37,21 @@ export function HomePage({ locale }: { locale: Locale }) {
               {t.tagline}
             </p>
 
+            {/*
+              The accent half is its own block, so the colour always changes
+              at a line break rather than mid-line. Arabic needs a wider
+              measure than English at the same `ch` count — its characters
+              are narrower, so 15ch of Arabic is a much shorter line.
+            */}
             <h1
               data-reveal
               style={delay(80)}
-              className="mt-6 max-w-[15ch] font-display text-5xl leading-[1.08] text-brand-forest md:text-6xl xl:text-7xl"
+              className={`mt-6 font-display text-5xl leading-[1.14] text-brand-forest md:text-6xl xl:text-7xl ${
+                locale === "ar" ? "max-w-[20ch]" : "max-w-[15ch]"
+              }`}
             >
-              {t.hero.headline}{" "}
-              <span className="text-brand-sage">{t.hero.headlineAccent}</span>
+              {t.hero.headline}
+              <span className="block text-brand-sage">{t.hero.headlineAccent}</span>
             </h1>
 
             <OpenTableLine
